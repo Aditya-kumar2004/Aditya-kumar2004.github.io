@@ -34,13 +34,17 @@
   @keyframes upright { from { transform:rotate(calc(-1 * var(--a))); } to { transform:rotate(calc(-1 * var(--a) - 360deg)); } }
   @media (prefers-reduced-motion:reduce) { .ring, .ring span img { animation-play-state:paused; } }
 
-  /* short landscape screens (phone turned sideways): two columns */
-  @media (orientation:landscape) and (max-height:500px) {
-    main { max-width:56rem; display:grid; grid-template-columns:auto minmax(0,22rem); column-gap:2rem; align-items:center; justify-content:center; }
-    .solar { --s:min(45vw, 88vh); grid-column:1; grid-row:1 / span 5; }
+  /* landscape screens (laptop, desktop, sideways phone): orbit left, details right */
+  @media (min-aspect-ratio:1/1) {
+    body { --u:min(100vw / 844, 100vh / 390); --u:min(100vw / 844, 100dvh / 390); padding:0; font-size:calc(var(--u) * 12); }
+    main { width:auto; max-width:none; display:grid; grid-template-columns:auto calc(var(--u) * 352); column-gap:calc(var(--u) * 32); align-items:center; }
+    .solar { --s:calc(var(--u) * 343); grid-column:1; grid-row:1 / span 5; }
     main > :not(.solar) { grid-column:2; justify-self:center; }
-    .bar { width:100%; }
-    img.sign { max-height:18vh; }
+    h1 { margin-top:calc(var(--u) * 6); }
+    img.sign { max-width:100%; max-height:calc(var(--u) * 70); }
+    p { margin-top:calc(var(--u) * 4); }
+    .bar { width:100%; margin-top:calc(var(--u) * 10); }
+    a { margin-top:calc(var(--u) * 8); padding:calc(var(--u) * 5) calc(var(--u) * 26); }
   }
 </style>
 </head>
